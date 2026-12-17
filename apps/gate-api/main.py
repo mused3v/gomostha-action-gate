@@ -30,6 +30,14 @@ class CheckIn(BaseModel):
 @app.get("/health")
 def health(): return {"ok": True, "kill_switch": gate.kill_switch, "audit_entries": len(gate.audit.entries)}
 
+@app.post("/demo/check")
+def demo_check(body: dict):
+    """Public demo: refund verdict only, no token, no real action."""
+    amt=float(body.get("amount",0))
+    req=ActionRequest("demo","demo-agent","issue_refund","refund",{"amount":amt},True,"")
+    dec=gate.check(req)
+    return {"verdict":dec.verdict,"tier":dec.tier,"reasons":dec.reasons,"demo":True}
+
 @app.post("/v1/check")
 def check(body: CheckIn, x_api_key: str | None = Header(None)):
     auth(x_api_key)

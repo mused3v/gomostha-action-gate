@@ -10,7 +10,7 @@ input{padding:12px;border:1px solid #c5c6c5;border-radius:12px;width:120px}pre{w
 <button onclick="check()">Check</button><pre id="out"></pre></div>
 <div class="card"><h2>Blocked-loss report</h2><pre id="loss">Connect API to load.</pre></div>
 <script>
-async function check(){const r=await fetch('/v1/check',{method:'POST',headers:{'Content-Type':'application/json','X-API-Key':localStorage.gateKey||''},
-body:JSON.stringify({tenant:'demo',agent:'fin',tool:'issue_refund',action:'refund',args:{amount:+amt.value},actor_verified:true})});
+async function check(){const r=await fetch('/demo/check',{method:'POST',headers:{'Content-Type':'application/json','X-API-Key':localStorage.gateKey||''},
+body:JSON.stringify({amount:+amt.value})});
 out.textContent=JSON.stringify(await r.json(),null,2)}
 </script></main></body></html>
