@@ -1,0 +1,17 @@
+version: "1"
+defaults:
+  fail_closed: true
+tools:
+  lookup_order:
+    require_verified: true
+  issue_refund:
+    require_verified: true
+    approve_over: 50
+    deny_over: 500
+  send_email:
+    approve_t2: true
+  cancel_subscription:
+    require_verified: true
+    approve_t2: true
+  delete_record:
+    allow_t3: false

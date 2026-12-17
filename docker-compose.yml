@@ -1,0 +1,7 @@
+services:
+  gate:
+    build: .
+    ports: ["8000:8000"]
+    environment: ["GATE_API_KEY=${GATE_API_KEY:-change-me}"]
+    volumes: ["gate-data:/app/data"]
+volumes: {gate-data: {}}
